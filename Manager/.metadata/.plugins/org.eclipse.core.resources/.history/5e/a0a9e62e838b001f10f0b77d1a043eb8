@@ -1,0 +1,33 @@
+<%@ page import="java.util.List" %>
+<%@ page import="com.example.User" %>
+<%@ page import="com.example.UserDBUtil" %>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+</head>
+<body>
+    <h2>User Reservations</h2>
+    <table border="1">
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Reservation Status</th>
+            <th>Action</th>
+        </tr>
+        <c:forEach var="user" items="${userList}">
+            <tr>
+                <td>${user.id}</td>
+                <td>${user.username}</td>
+                <td>${user.reservation}</td>
+                <td>
+                    <form action="UpdateReservationServlet" method="post">
+                        <input type="hidden" name="userId" value="${user.id}" />
+                        <button type="submit" name="action" value="approve">Approve</button>
+                        <button type="submit" name="action" value="not_approve">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        </c:forEach>
+    </table>
+</body>
+</html>

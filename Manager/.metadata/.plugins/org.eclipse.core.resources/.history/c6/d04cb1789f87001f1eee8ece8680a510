@@ -1,0 +1,100 @@
+/* Left Section for ID, Type, and Photo */
+.left-box {
+    display: inline-block;
+    width: 45%;
+    padding: 20px;
+    background-color: #ffffff; /* Keep the background white */
+    border: 3px solid #1abc9c; /* Teal border */
+    border-radius: 8px;
+    margin-right: 5%;
+    text-align: center;
+}
+
+.left-box img {
+    width: 80%;
+    height: auto;
+    border: 2px solid #16a085; /* Teal border for the image */
+    border-radius: 8px;
+}
+
+.info-box {
+    margin-bottom: 20px;
+}
+
+.info-box label {
+    font-weight: bold;
+    color: #555;
+}
+
+.info-box span {
+    display: block;
+    font-size: 18px;
+    color: #333;
+    margin-top: 5px;
+}
+
+/* Right Section for Name, Email, etc. */
+.right-box {
+    display: inline-block;
+    width: 45%;
+    padding: 20px;
+    background-color: #ffffff; /* White background */
+    border: 3px solid #1abc9c; /* Teal border */
+    border-radius: 8px;
+}
+
+.field-box {
+    margin-bottom: 20px;
+}
+
+.field-box label {
+    font-weight: bold;
+    color: #555;
+}
+
+.field-box span {
+    display: block;
+    font-size: 18px;
+    color: #333;
+    margin-top: 5px;
+}
+
+/* Button Styles */
+.button-box {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    background-color: #e74c3c; /* Red button */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .left-box, .right-box {
+        display: block;
+        width: 90%;
+        margin: 0 auto 20px auto;
+    }
+
+    .button-box {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,57 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Driver Details</title>
+    <link rel="stylesheet" type="text/css" href="css/DriverDetails.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-box">
+            <div class="info-box">
+                <div class="id-box">
+                    <label>ID: </label>
+                    <span>${driver.id}</span>
+                </div>
+                <div class="type-box">
+                    <label>Type: </label>
+                    <span>${driver.type}</span>
+                </div>
+            </div>
+            <div class="photo-box">
+                <img src="${driver.photoUrl}" alt="Driver Photo" />
+            </div>
+        
+
+        <div class="right-box">
+            <div class="field-box">
+                <label>Name:</label>
+                <span>${driver.name}</span>
+            </div>
+            <div class="field-box">
+                <label>Email:</label>
+                <span>${driver.email}</span>
+            </div>
+            <div class="field-box">
+                <label>Phone Number:</label>
+                <span>${driver.phone}</span>
+            </div>
+            <div class="field-box">
+                <label>Username:</label>
+                <span>${driver.username}</span>
+            </div>
+            </div>
+            
+            <div class="button-box">
+                <!-- Button for delete action -->
+                <form action="DriverServlet" method="post">
+                    <input type="hidden" name="driverId" value="${driver.id}">
+                    <button type="submit" name="action" value="delete" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

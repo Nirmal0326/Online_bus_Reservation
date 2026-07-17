@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+	version="3.1">
+	<servlet>
+		<servlet-name>PaymentInsertServlet</servlet-name>
+		<servlet-class>PaymentPackage.PaymentInsertServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>PaymentInsertServlet</servlet-name>
+		<url-pattern>/PaymentInsertServlet</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+		<servlet-name>GetAllPayment</servlet-name>
+		<servlet-class>PaymentPackage.GetAllPayment</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetAllPayment</servlet-name>
+		<url-pattern>/GetAllPayment</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+		<servlet-name>PaymentUpdateServlet</servlet-name>
+		<servlet-class>PaymentPackage.PaymentUpdateServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>PaymentUpdateServlet</servlet-name>
+		<url-pattern>/PaymentUpdateServlet</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+		<servlet-name>PaymentDeleteServlet</servlet-name>
+		<servlet-class>PaymentPackage.PaymentDeleteServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>PaymentDeleteServlet</servlet-name>
+		<url-pattern>/PaymentDeleteServlet</url-pattern>
+	</servlet-mapping>
+	
+	<!-- User system -->
+	<servlet>
+		<servlet-name>UserInsertServlet</servlet-name>
+		<servlet-class>UserPackage.UserInsertServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>UserInsertServlet</servlet-name>
+		<url-pattern>/UserInsertServlet</url-pattern>
+	</servlet-mapping>
+	<!-- Log in -->
+	<servlet>
+		<servlet-name>LoginServalet</servlet-name>
+		<servlet-class>UserPackage.LoginServalet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>LoginServalet</servlet-name>
+		<url-pattern>/LoginServalet</url-pattern>
+	</servlet-mapping>
+	
+		<!-- Booking -->
+	<servlet>
+		<servlet-name>BookingInsertServalet</servlet-name>
+		<servlet-class>Booking.BookingInsertServalet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>BookingInsertServalet</servlet-name>
+		<url-pattern>/BookingInsertServalet</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<servlet-name>GetAllBooking</servlet-name>
+		<servlet-class>Booking.GetAllBooking</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>GetAllBooking</servlet-name>
+		<url-pattern>/GetAllBooking</url-pattern>
+	</servlet-mapping>
+	<servlet>
+		<servlet-name>BookingUpdateServalet</servlet-name>
+		<servlet-class>Booking.BookingUpdateServalet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>BookingUpdateServalet</servlet-name>
+		<url-pattern>/BookingUpdateServalet</url-pattern>
+	</servlet-mapping>
+		<servlet>
+		<servlet-name>BookingDeleteservalet</servlet-name>
+		<servlet-class>Booking.BookingDeleteservalet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>BookingDeleteservalet</servlet-name>
+		<url-pattern>/BookingDeleteservalet</url-pattern>
+	</servlet-mapping>
+</web-app>

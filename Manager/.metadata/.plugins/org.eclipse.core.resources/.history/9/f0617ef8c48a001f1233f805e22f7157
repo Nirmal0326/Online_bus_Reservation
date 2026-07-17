@@ -1,0 +1,19 @@
+@WebServlet("/DriverDetailsServlet")
+public class DriverDetailsServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Get the driver ID from the request parameters
+        String driverId = request.getParameter("id");
+
+        // Fetch the driver details using the ID
+        Drivers driver = DriversDBUtil.getDriverById(Integer.parseInt(driverId));
+
+        // Set the driver as a request attribute
+        request.setAttribute("driver", driver);
+
+        // Forward the request to the JSP page to display the driver's details
+        RequestDispatcher dispatcher = request.getRequestDispatcher("DriverDetails.jsp");
+        dispatcher.forward(request, response);
+    }
+}

@@ -1,0 +1,29 @@
+package com.Manager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+public class UserDBUtil {
+
+    public static boolean updateReservation(String userId, String status) {
+        boolean isSuccess = false;
+
+        try {
+            Connection con = DBConnect.getConnection();
+            String sql = "UPDATE users SET reservation = ? WHERE id = ?";
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setString(1, status);
+            stmt.setString(2, userId);
+
+            int rows = stmt.executeUpdate();
+
+            if (rows > 0) {
+                isSuccess = true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return isSuccess;
+    }
+}

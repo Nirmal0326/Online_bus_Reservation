@@ -1,0 +1,61 @@
+	<%@ page language="java" contentType="text/html; charset=UTF-8"
+	    pageEncoding="UTF-8"%>
+	
+	<!DOCTYPE html>
+	<html>
+	<head>
+	<meta charset="ISO-8859-1">
+	<title>E-ticket</title>
+	<link rel="stylesheet" href="UserHome_Css.css">
+	</head>
+	<body>
+		<header>
+			<h1 class="hd">Bus Ticket Booking Spot</h1>
+			
+			<hr> <br><br>
+			<div class="home">
+				<p class="menu">
+					<a href="#">Home</a>
+				</p>
+			</div>
+			<div class="home">
+				<p class="menu">
+					<a href="adminviewtrainfwd">Add notices</a>
+				</p>
+			</div>
+			<div class="home">
+				<p class="menu">
+					<a href="adminsearchtrainfwd">Add Employee</a>
+				</p>
+			</div>
+	
+			<div class="home">
+				<p class="menu">
+					<a href="addtrainfwd">View Employee</a>
+				</p>
+			</div>
+			<div class="home">
+				<p class="menu">
+					<a href="cancletrainfwd">Delete Employee </a>
+				</p>
+			</div>
+			<div class="home">
+				<p class="menu">
+					<a href="updatetrain">Update Employee</a>
+				</p>
+			</div>
+			<div class="home">
+				<p class="menu">
+					<a href="adminlogout">Logout</a>
+				</p>
+			</div>
+		</header>
+		
+		<div class='tab'>
+			<p class='menu' > Hey, Admin ! Welcome back.
+			</p>
+		</div>
+	
+	
+	</body>
+	</html>

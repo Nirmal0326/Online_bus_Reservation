@@ -1,0 +1,42 @@
+<table border="1">
+    <thead>
+        <tr>
+            <th>Driver ID</th>
+            <th>Driver Name</th>
+            <th>Driver Email</th>
+            <th>Driver Phone Number</th>
+            <th>Driver User Name</th>
+            <th>Driver Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>${currentDriver.id}</td>
+            <td>${currentDriver.name}</td>
+            <td>${currentDriver.email}</td>
+            <td>${currentDriver.phone}</td>
+            <td>${currentDriver.username}</td>
+            <td>${currentDriver.type}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div>
+    <c:choose>
+        <c:when test="${currentIndex > 0}">
+            <a href="ManageDriversServlet?index=${currentIndex - 1}">Previous</a>
+        </c:when>
+        <c:otherwise>
+            <span>Previous</span> <!-- Disable Previous if on the first driver -->
+        </c:otherwise>
+    </c:choose>
+    
+    <c:choose>
+        <c:when test="${currentIndex < (fn:length(driDetails) - 1)}">
+            <a href="ManageDriversServlet?index=${currentIndex + 1}">Next</a>
+        </c:when>
+        <c:otherwise>
+            <span>Next</span> <!-- Disable Next if on the last driver -->
+        </c:otherwise>
+    </c:choose>
+</div>

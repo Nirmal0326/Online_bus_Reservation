@@ -1,0 +1,74 @@
+package com.Manager;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DriversDBUtil {
+	
+	//private static  boolean isSuccess;
+	private static Connection con = null;
+	private static Statement stmt = null;
+	private static ResultSet rs = null;
+	
+	
+	public static List<Drivers> ShowDriversDetails(){
+		
+		ArrayList<Drivers> Driver1 = new ArrayList<>();
+		
+		try {
+			
+			con = DBConnect.getConnection();
+			stmt = con.createStatement();
+			String sql = "Select * from drivers ";
+			rs = stmt.executeQuery(sql);
+			
+			
+			while (rs.next()) {
+	            int id = rs.getInt(1);           // Get DriverID
+	            String name = rs.getString(2);    // Get D_Name
+	            String email = rs.getString(3);   // Get D_Email
+	            String phone = rs.getString(4);   // Get D_Phone
+	            String user = rs.getString(5);    // Get D_Username
+	            String pass = rs.getString(6);    // Get D_Password
+	            String type = rs.getString(7);    // Get D_Type
+
+	            // Create a Drivers object and add it to the list
+	            Drivers d = new Drivers(id, name, email, phone, user, pass, type);
+	            Driver1.add(d);
+	        }
+			
+			
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return Driver1;
+	}
+	
+  
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

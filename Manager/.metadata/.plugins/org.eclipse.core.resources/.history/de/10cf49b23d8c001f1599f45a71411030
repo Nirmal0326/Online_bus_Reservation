@@ -1,0 +1,47 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+<link rel = "stylesheet" type = "text/css" href ="css/stylePaymentdisplay.css">
+
+</head>
+    <body>
+    <h2>Payment Table</h2>
+		<table>
+		<tr>
+			<th>PaymentID</th>
+			<th>HolderName</th>
+			<th>Card Number</th>
+			<th>Exp.date</th>
+			<th>CVC</th>
+			<th>Action</th>
+		</tr>
+		<c:forEach var="payment" items="${allpayment}">
+			<tr>
+				<td>${payment.pid}</td>
+				<td>${payment.holder_name}</td>
+				<td>${payment.card_num}</td>
+				<td>${payment.exp_date}</td>
+				<td>${payment.cvc}</td> 
+				
+				
+				<td>
+				<a href ="Paymentupdate.jsp?pid=${payment.pid}&holder_name=${payment.holder_name}&card_num=${payment.card_num}&exp_date=${payment.exp_date}&cvc=${payment.cvc}">
+				<button>Update</button>
+				</a>
+				
+				<form action ="PaymentDeleteServlet" method = "post">
+				<input type="hidden" name="pid" value="${payment.pid}">
+				<button >Delete</button>
+				</form>
+				
+				</td>
+			</tr>
+		</c:forEach>
+	</table>
+	</body>
+	</html>

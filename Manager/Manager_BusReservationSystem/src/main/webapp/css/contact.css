@@ -1,0 +1,61 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #dfe7db; /* Lighter greenish background to match the theme */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Contact Container */
+.contact-container {
+    background-color: #f0f4f3; /* Soft light greenish background for the container */
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: center;
+}
+
+/* Title and Subtitle */
+.contact-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.contact-subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #777;
+}
+
+/* Contact Info */
+.contact-info {
+    margin-bottom: 20px;
+}
+
+.contact-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.contact-detail {
+    font-size: 1rem;
+    color: #555;
+    margin: 5px 0;
+}
+
+.contact-detail a {
+    color: #6c9365; /* Muted green to match the button color */
+    text-decoration: none;
+}
+
+.contact-detail a:hover {
+    text-decoration: underline;
+    color: #5a7d53; /* Darker green for hover effect */
+}

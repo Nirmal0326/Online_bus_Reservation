@@ -1,0 +1,14 @@
+127.0.0.1 - - [12/Oct/2024:10:43:26 +0530] "GET / HTTP/1.1" 404 751
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:27 +0530] "GET /Manager_BusReservationSystem/ManagerLogin.jsp HTTP/1.1" 200 1046
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:27 +0530] "GET /Manager_BusReservationSystem/css/managerlogin.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:27 +0530] "GET /favicon.ico HTTP/1.1" 404 762
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:39 +0530] "POST /Manager_BusReservationSystem/MLogin HTTP/1.1" 200 2162
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:39 +0530] "GET /Manager_BusReservationSystem/css/style.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:43:45 +0530] "GET /Manager_BusReservationSystem/ManageDriversServlet HTTP/1.1" 200 2978
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:05 +0530] "GET /Manager_BusReservationSystem/ManageDriverDetailsservlet HTTP/1.1" 200 2922
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:05 +0530] "GET /Manager_BusReservationSystem/css/DriverDetails.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:05 +0530] "GET /Manager_BusReservationSystem/path_to_image HTTP/1.1" 404 797
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:27 +0530] "GET /Manager_BusReservationSystem/ManagerLogin.jsp HTTP/1.1" 200 1046
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:27 +0530] "GET /favicon.ico HTTP/1.1" 404 762
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:29 +0530] "POST /Manager_BusReservationSystem/MLogin HTTP/1.1" 200 2162
+0:0:0:0:0:0:0:1 - - [12/Oct/2024:10:44:36 +0530] "GET /Manager_BusReservationSystem/ManageDriversServlet HTTP/1.1" 200 2978

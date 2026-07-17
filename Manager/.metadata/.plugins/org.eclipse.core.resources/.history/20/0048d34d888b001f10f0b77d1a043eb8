@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Selection</title>
+    <link rel="stylesheet" href="css/style.css"> <!-- Link to external CSS -->
+</head>
+<body>
+
+<div class="container">
+    <div class="role-selection">
+        <button class="role-btn" onclick="window.location.href='ownerPage.jsp'">Owner</button>
+        <button class="role-btn" onclick="window.location.href='adminPage.jsp'">Admin</button>
+        <button class="role-btn" onclick="window.location.href='managerPage.jsp'">Manager</button>
+    </div>
+
+    <div class="content-area">
+        <!-- Placeholder for content -->
+    </div>
+</div>
+
+</body>
+</html>

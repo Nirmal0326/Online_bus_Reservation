@@ -1,0 +1,92 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #e6ebe1; /* Soft light green background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    width: 60%; /* Adjusted width for a larger table view */
+    margin: 0 auto;
+    background-color: #ffffff; /* White for a clean background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 20px;
+}
+
+.table-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333; /* Dark grey for title */
+    font-weight: 600;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Collapse borders for clean table */
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #c8d1c0; /* Light green border */
+    text-align: left;
+}
+
+th {
+    background-color: #6c9365; /* Muted green header background */
+    color: white; /* White text for the header */
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f8f5; /* Alternating row color (light green) */
+}
+
+tr:nth-child(odd) {
+    background-color: #e1e8df; /* Alternating row color (lighter green) */
+}
+
+.action-buttons {
+    text-align: center;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.update-button {
+    background-color: #6c9365; /* Green for update */
+}
+
+.update-button:hover {
+    background-color: #5a7d53; /* Darker green on hover */
+}
+
+.delete-button {
+    background-color: #e74c3c; /* Red for delete */
+}
+
+.delete-button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* Responsive Design for smaller screens */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%; /* Full width on smaller screens */
+    }
+
+    button {
+        width: 100%; /* Full width buttons for smaller screens */
+        margin-bottom: 10px;
+    }
+}

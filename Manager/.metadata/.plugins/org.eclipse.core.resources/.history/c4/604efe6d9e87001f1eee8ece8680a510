@@ -1,0 +1,36 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-box {
+    width: 45%;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.right-box {
+    width: 45%;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.info-box, .field-box {
+    margin-bottom: 10px;
+}
+
+.field-box input {
+    width: 100%;
+    padding: 5px;
+}
+
+.button-box {
+    display: flex;
+    justify-content: space-between;
+}
+
+.photo-box img {
+    width: 100%;
+    height: auto;
+    border: 1px solid black;
+}

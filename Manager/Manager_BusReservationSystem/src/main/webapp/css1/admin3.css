@@ -1,0 +1,52 @@
+@charset "UTF-8";
+/* Body Background */
+body {
+    background-color: #e6ede6; /* Light green background */
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    background-color: #d4d8ce; /* Light green table background */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+}
+
+/* Table Cells */
+td {
+    padding: 10px;
+    color: #333;
+}
+
+/* Form Elements (Input, Textarea) */
+input[type="text"], textarea {
+    padding: 10px;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f0f3eb; /* Light green background for input fields */
+}
+
+/* Submit Button */
+input[type="submit"] {
+    background-color: #6f7d63; /* Dark green button background */
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #5a674f; /* Darker green on hover */
+}
+
+/* Headings */
+h2 {
+    color: #6f7d63; /* Dark green for headings */
+}

@@ -1,0 +1,7 @@
+INDEX VERSION 1.4+C:\Users\SUJAYA\Desktop\c lang\Manager\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+1109530686.index
+1020398852.index
+1862249182.index
+2744722512.index
+895206056.index
+4151715288.index

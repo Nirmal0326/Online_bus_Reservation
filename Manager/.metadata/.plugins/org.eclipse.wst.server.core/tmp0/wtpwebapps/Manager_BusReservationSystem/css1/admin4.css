@@ -1,0 +1,49 @@
+/* Body styling */
+body {
+    background-color: #e6ede6; /* Light green background */
+    font-family: Arial, sans-serif;
+}
+
+/* Header styling */
+h2 {
+    color: #333;
+}
+
+/* Table styling */
+table {
+    background-color: #d4d8ce; /* Light green for table */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 400px;
+    margin: 0 auto;
+}
+
+/* Table cell padding */
+td {
+    padding: 10px;
+}
+
+/* Input field styling */
+input[type="text"] {
+    padding: 5px;
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Submit button styling */
+input[type="submit"] {
+    background-color: #6f7d63; /* Dark green button */
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* Submit button hover effect */
+input[type="submit"]:hover {
+    background-color: #5a674f; /* Darker green on hover */
+}

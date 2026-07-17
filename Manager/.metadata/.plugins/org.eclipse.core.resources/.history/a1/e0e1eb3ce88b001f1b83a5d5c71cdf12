@@ -1,0 +1,46 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - VUS Reservation System</title>
+    <link rel="stylesheet" href="css/contact.css"> <!-- Reference to the provided CSS -->
+</head>
+<body>
+
+    <!-- Example table for displaying customer information -->
+    <table>
+        <thead>
+            <tr>
+                <th>Customer Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>John Doe</td>
+                <td>johndoe@example.com</td>
+                <td>+1-800-123-4567</td>
+                <td class="action-buttons">
+                    <form action="updateCustomer.jsp" method="post">
+                        <input type="hidden" name="customerId" value="1">
+                        <button type="submit">Update</button>
+                    </form>
+                    <form action="deleteCustomer.jsp" method="post">
+                        <input type="hidden" name="customerId" value="1">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <!-- More rows as needed -->
+        </tbody>
+    </table>
+
+    <!-- Search input -->
+    <input type="text" placeholder="Search customers...">
+    
+</body>
+</html>

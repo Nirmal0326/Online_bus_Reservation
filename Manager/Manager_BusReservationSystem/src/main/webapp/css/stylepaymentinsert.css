@@ -1,0 +1,65 @@
+@charset "UTF-8"; 
+
+  body {
+            font-family: Arial, sans-serif;
+            background-color: #C1CFA1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .payment-form {
+            background-color: #A6B37D;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        .payment-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .payment-form table {
+            width: 100%;
+        }
+
+        .payment-form td {
+            padding: 10px 0;
+        }
+
+        .payment-form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .payment-form input[type="submit"] {
+            background-color: #626F47;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .payment-form input[type="submit"]:hover {
+            background-color: #626F47;
+        }
+
+        .half-width {
+            width: 48%;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+ 

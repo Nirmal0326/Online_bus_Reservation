@@ -1,0 +1,87 @@
+package com.Manager;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DriversDBUtil {
+
+    private static Connection con = null;
+    private static Statement stmt = null;
+    private static ResultSet rs = null;
+
+    // Fetch all drivers from the database
+    public List<Drivers> getAllDrivers() {
+        List<Drivers> driverList = new ArrayList<>();
+
+        try {
+            // Get database connection
+            con = DBConnect.getConnection();
+            stmt = con.createStatement();
+            // Prepare SQL query to get driver details
+            String sql = "SELECT DriverID, D_Name, D_Email, D_Phone, D_Username, D_Password, D_Type FROM drivers";
+            // Execute the query
+            rs = stmt.executeQuery(sql);
+
+            // Loop through the ResultSet and map each row to a Drivers object
+            while (rs.next()) {
+                Drivers d = mapRowToDriver(rs);
+                driverList.add(d); // Add the driver to the list
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // Handle exceptions
+        } finally {
+            // Clean up resources
+            closeResources();
+        }
+        return driverList; // Return the list of drivers
+    }
+
+    // Helper method to map ResultSet row to Drivers object
+    private Drivers mapRowToDriver(ResultSet rs) throws SQLException {
+        int id = rs.getInt("DriverID");          // Get DriverID
+        String name = rs.getString("D_Name");    // Get D_Name
+        String email = rs.getString("D_Email");   // Get D_Email
+        String phone = rs.getString("D_Phone");   // Get D_Phone
+        String user = rs.getString("D_Username"); // Get D_Username
+        String pass = rs.getString("D_Password"); // Get D_Password
+        String type = rs.getString("D_Type");     // Get D_Type
+
+        return new Drivers(id, name, email, phone, user, pass, type); // Create and return a Drivers object
+    }
+
+    // Method to get the count of drivers in the database
+    public int getDriverCount() {
+        int count = 0;
+
+        try {
+            con = DBConnect.getConnection();
+            stmt = con.createStatement();
+            String sql = "SELECT COUNT(*) AS count FROM drivers";
+            rs = stmt.executeQuery(sql);
+
+            if (rs.next()) {
+                count = rs.getInt("count"); // Get the count from the result set
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // Handle exceptions
+        } finally {
+            closeResources(); // Clean up resources
+        }
+        return count; // Return the count of drivers
+    }
+
+    // Clean up database resources
+    private void closeResources() {
+        try {
+            if (rs != null) rs.close();
+            if (stmt != null) stmt.close();
+            if (con != null) con.close();
+        } catch (SQLException e) {
+            e.printStackTrace(); // Handle cleanup exceptions
+        }
+    }
+}

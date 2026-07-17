@@ -1,0 +1,64 @@
+@charset "UTF-8";
+
+/* General Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f0d5; /* Light green background */
+}
+
+/* Table Styling */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #f9f9f9; /* Light grey background */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 10px 15px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+th {
+    background-color: #5d7158; /* Dark green */
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #eef4eb; /* Alternating row color */
+}
+
+/* Input Search Styling */
+input[type="text"] {
+    width: 200px;
+    padding: 10px;
+    margin: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Button Styles */
+button {
+    padding: 8px 12px;
+    background-color: #6f8f6b; /* Darker green */
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #52694a; /* Darker shade on hover */
+}
+
+/* Update and Delete Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+form {
+    display: inline;
+}

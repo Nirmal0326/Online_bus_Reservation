@@ -1,0 +1,76 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #e1e8df; /* Muted light green-grey background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-form {
+    background-color: #ffffff; /* White background for contrast */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #333; /* Dark grey text for contrast */
+    font-weight: 600;
+}
+
+.form-label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #555; /* Medium grey for labels */
+    font-weight: 500;
+}
+
+.form-input {
+    padding: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+    border: 1px solid #ced4da; /* Light border */
+    border-radius: 6px;
+    font-size: 16px;
+    color: #495057; /* Dark grey input text */
+    background-color: #f4f8f5; /* Very light green background */
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    border-color: #6c9365; /* Muted green focus border */
+    background-color: #ffffff; /* White on focus */
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(108, 147, 101, 0.25); /* Green focus shadow */
+}
+
+.form-submit {
+    padding: 12px;
+    background-color: #6c9365; /* Muted green button */
+    color: white; /* White text on button */
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.form-submit:hover {
+    background-color: #5a7d53; /* Darker green on hover */
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #6c757d; /* Light grey text for footer */
+}

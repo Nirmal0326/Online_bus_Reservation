@@ -1,0 +1,55 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Driver Details</title>
+    <link rel="stylesheet" type="text/css" href="css/DriverDetails.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-box">
+            <div class="info-box">
+                <div class="id-box">
+                    <label>ID: </label>
+                    <span>${driver.id}</span>
+                </div>
+                <div class="type-box">
+                    <label>Type: </label>
+                    <span>${driver.type}</span>
+                </div>
+            </div>
+            <div class="photo-box">
+                <img src="${driver.photoUrl}" alt="Driver Photo" />
+            </div>
+        </div>
+
+        <div class="right-box">
+            <form action="DriverServlet" method="post">
+                <div class="field-box">
+                    <label>Name:</label>
+                    <input type="text" name="name" value="${driver.name}" />
+                </div>
+                <div class="field-box">
+                    <label>Email:</label>
+                    <input type="text" name="email" value="${driver.email}" />
+                </div>
+                <div class="field-box">
+                    <label>Phone Number:</label>
+                    <input type="text" name="phone" value="${driver.phone}" />
+                </div>
+                <div class="field-box">
+                    <label>Username:</label>
+                    <input type="text" name="username" value="${driver.username}" />
+                </div>
+                
+                <div class="button-box">
+                    <button type="submit" name="action" value="update">Update</button>
+                    <button type="submit" name="action" value="delete" onclick="return confirm('Are you sure?')">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

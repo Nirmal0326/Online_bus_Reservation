@@ -1,0 +1,45 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+ <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ALL Booking Details</title>
+</head>
+ <body>
+    <h2>Payment Table</h2>
+		<table>
+		<tr>
+			<th>BookingID</th>
+			<th>Passenger Name</th>
+			<th>Bus Number</th>
+			<th>Date</th>
+			<th>Action</th>
+			
+		</tr>
+		<c:forEach var="bookings" items="${allbooking}">
+			<tr>
+				<td>${bookings.id}</td>
+				<td>${bookings.passengerName}</td>
+				<td>${bookings.busNumber}</td>
+				<td>${bookings.date}</td>
+				
+				
+				
+				<td>
+				<a href ="bookingupdate.jsp?id=${bookings.id}&passengerName=${bookings.passengerName}&busNumber=${bookings.busNumber}&date=${bookings.date}">
+				<button>Update</button>
+				</a>
+				
+				<form action ="BookingDeleteservalet" method = "post">
+				<input type="hidden" name="id" value="${bookings.id}"/>
+				<button >Delete</button>
+				</form>
+				
+				</td>
+			</tr>
+		</c:forEach>
+	</table>
+	</body>
+</html>

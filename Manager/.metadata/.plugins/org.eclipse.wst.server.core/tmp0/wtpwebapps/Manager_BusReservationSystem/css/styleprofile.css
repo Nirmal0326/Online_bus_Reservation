@@ -1,0 +1,74 @@
+@charset "UTF-8";
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #808D7C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.profile-container {
+    background-color: #C9DABF;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 100%;
+}
+
+/* Profile Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-header h1 {
+    font-size: 24px;
+    color: rgb(0, 0, 0)42;
+    margin-top: 10px;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #626F47;
+}
+
+/* Profile Info */
+.profile-info h2 {
+    font-size: 20px;
+    color: #626F47;
+    margin-bottom: 15px;
+}
+
+.profile-info table {
+    width: 100%;
+}
+
+.profile-info td {
+    padding: 10px 5px;
+}
+
+.profile-info td:first-child {
+    font-weight: bold;
+    color: #333;
+    text-align: right;
+    padding-right: 15px;
+}
+
+.profile-info td:last-child {
+    text-align: left;
+    color: #555;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .profile-info td:first-child {
+        text-align: left;
+        padding-right: 0;
+    }
+}

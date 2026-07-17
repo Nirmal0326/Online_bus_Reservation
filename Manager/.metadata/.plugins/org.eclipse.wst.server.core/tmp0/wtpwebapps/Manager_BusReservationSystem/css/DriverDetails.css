@@ -1,0 +1,110 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4; /* Light background for contrast */
+}
+
+.container {
+    width: 60%; /* Width of the container */
+    margin: 0 auto; /* Centering the container */
+    background-color: #ffffff; /* White background for the table */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    padding: 20px; /* Padding inside the container */
+}
+
+table {
+    width: 100%; /* Full width */
+    border-collapse: collapse; /* Collapse the table borders */
+}
+
+th, td {
+    padding: 12px; /* Padding for cells */
+    border: 1px solid #ddd; /* Light border for cells */
+    text-align: left; /* Aligns text to the left */
+}
+
+th {
+    background-color: #1abc9c; /* Teal background for header */
+    color: white; /* White text for header */
+    font-weight: bold; /* Bold text for header */
+}
+
+td {
+    background-color: #f9f9f9; /* Light background for table cells */
+    color: #333; /* Darker text for better readability */
+}
+
+/* Container for buttons */
+.button-container {
+    display: inline-block;
+    margin-right: 10px; /* Spacing between buttons */
+}
+
+/* General button styles */
+.btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Update button */
+.update-btn {
+    background-color: #1abc9c; /* Teal color for update button */
+    color: white;
+}
+
+.update-btn:hover {
+    background-color: #16a085; /* Darker teal on hover */
+}
+
+/* Delete button */
+.delete-btn {
+    background-color: #e74c3c; /* Red color for delete button */
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* Back button */
+.back-btn {
+    background-color: #3498db; /* Blue color for back button */
+    color: white;
+}
+
+.back-btn:hover {
+    background-color: #2980b9; /* Darker blue on hover */
+}
+
+/* Align form and link buttons in the same row */
+form, a.button-link {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%; /* Increase container width on smaller screens */
+    }
+
+    button {
+        width: 100%; /* Full width for buttons on smaller screens */
+        margin-bottom: 10px; /* Space between buttons */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    table, th, td {
+        font-size: 14px; /* Smaller font size for mobile */
+    }
+}

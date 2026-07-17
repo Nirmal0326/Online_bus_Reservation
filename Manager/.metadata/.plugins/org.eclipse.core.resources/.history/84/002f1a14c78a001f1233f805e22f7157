@@ -1,0 +1,23 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Driver Details</h2>
+
+<p><strong>ID:</strong> ${driver.id}</p>
+<p><strong>Name:</strong> ${driver.name}</p>
+<p><strong>Email:</strong> ${driver.email}</p>
+<p><strong>Phone:</strong> ${driver.phone}</p>
+<p><strong>Username:</strong> ${driver.username}</p>
+<p><strong>Type:</strong> ${driver.type}</p>
+<p><strong>Salary:</strong> ${driver.salary}</p>
+
+<a href="ManageDriversServlet">Back to Driver List</a>
+
+</body>
+</html>

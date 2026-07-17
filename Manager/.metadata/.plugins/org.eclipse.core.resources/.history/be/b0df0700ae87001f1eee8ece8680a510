@@ -1,0 +1,55 @@
+package com.Manager;
+
+import java.io.IOException;
+import java.util.List;
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+
+@WebServlet("/ManageDriverDetails")
+public class ManageDriverDetails extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	 protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	        // Fetch all driver details from the database
+	        List<Drivers> driverList = DriversDBUtil.ShowDriversDetails(); // You can keep it as ShowDriversDetails or getAllDrivers
+
+	        // Set driver list as request attribute
+	        request.setAttribute("driDetails", driverList);
+
+	        // Get the current driver's index from request; default to 0
+	        String currentIndexStr = request.getParameter("index");
+	        int currentIndex = (currentIndexStr != null) ? Integer.parseInt(currentIndexStr) : 0;
+
+	        // Ensure the index is within bounds
+	        if (currentIndex < 0) {
+	            currentIndex = 0;
+	        } else if (currentIndex >= driverList.size()) {
+	            currentIndex = driverList.size() - 1; // Stay within bounds
+	        }
+
+	        // Set current driver and index as request attributes
+	        request.setAttribute("currentDriver", driverList.get(currentIndex)); // Current driver object
+	        request.setAttribute("currentIndex", currentIndex); // Current index
+
+	        // Forward to the ManageDrivers.jsp page
+	        RequestDispatcher dispatcher = request.getRequestDispatcher("ManageDrivers.jsp");
+	        dispatcher.forward(request, response);
+	    }
+	
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}

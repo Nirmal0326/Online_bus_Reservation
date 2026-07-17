@@ -1,0 +1,193 @@
+package com.Manager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DriversDBUtil {
+	
+	//private static  boolean isSuccess;
+	private static Connection con = null;
+	private static Statement stmt = null;
+	private static ResultSet rs = null;
+	private static  boolean isSuccess;
+	
+	
+	public static List<Drivers> ShowDriversDetails(){
+		
+		ArrayList<Drivers> Driver1 = new ArrayList<>();
+		
+		try {
+			
+			con = DBConnect.getConnection();
+			stmt = con.createStatement();
+			String sql = "Select * from drivers ";
+			rs = stmt.executeQuery(sql);
+			
+			
+			while (rs.next()) {
+	            int id = rs.getInt(1);           // Get DriverID
+	            String name = rs.getString(2);    // Get D_Name
+	            String email = rs.getString(3);   // Get D_Email
+	            String phone = rs.getString(4);   // Get D_Phone
+	            String user = rs.getString(5);    // Get D_Username
+	            String pass = rs.getString(6);    // Get D_Password
+	            String type = rs.getString(7); 
+	            String salary = rs.getString(8); // Get D_Type
+
+	            // Create a Drivers object and add it to the list
+	            Drivers d = new Drivers(id, name, email, phone, user, pass, type,salary);
+	            Driver1.add(d);
+	        }
+			
+			
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return Driver1;
+	}
+	
+	
+	
+	
+	public static boolean updateDriverDetails(int id, String type , String salary) {
+		
+		try {
+			
+			con = DBConnect.getConnection();
+			stmt = con.createStatement();
+			
+			
+			String sql = "UPDATE drivers set  D_Type='"+type+"' D_Salary = '"+salary+"'" + "where DriverID = '"+id+"'";
+			
+			int RS = stmt.executeUpdate(sql);
+			
+			if(RS>0) {
+				
+				isSuccess = true;
+				
+				
+				
+				
+			}else {
+				isSuccess=false;
+			}
+			
+			
+		}catch(Exception e){
+			e.printStackTrace();
+			
+		}
+		
+		return isSuccess;
+	}
+	
+	
+	 private static boolean Insertdrivers(String name, String email, String phone, String username, String password, String type, String salary) {
+	        boolean isSuccess = false;
+	        PreparedStatement pstmt = null;
+
+	        try {
+	            // Establish the connection
+	            con = DBConnect.getConnection();
+	            
+	            // Prepare the SQL statement using placeholders
+	            String sql = "INSERT INTO drivers (D_Name, D_Email, D_Phone, D_Username, D_Password, D_Type, D_Salary) VALUES (?, ?, ?, ?, ?, ?, ?)";
+	            pstmt = con.prepareStatement(sql);
+
+	            // Set the values for the placeholders
+	            pstmt.setString(1, name);
+	            pstmt.setString(2, email);
+	            pstmt.setString(3, phone);
+	            pstmt.setString(4, username);
+	            pstmt.setString(5, password);
+	            pstmt.setString(6, type);
+	            pstmt.setString(7, salary);
+
+	            // Execute the update
+	            int rowsAffected = pstmt.executeUpdate();
+
+	            // Check if the insert was successful
+	            if (rowsAffected > 0) {
+	                isSuccess = true;
+	            }
+
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        } finally {
+	            // Clean up resources
+	            try {
+	                if (pstmt != null) pstmt.close();
+	                if (con != null) con.close();
+	            } catch (SQLException e) {
+	                e.printStackTrace();
+	            }
+	        }
+
+	        return isSuccess;
+	    }
+	 
+	 
+	 
+	 
+	 public static Drivers getDriverById(int driverId) {
+		    Drivers driver = null;
+
+		    try {
+		        con = DBConnect.getConnection();
+		        stmt = con.createStatement();
+
+		        // SQL query to fetch a single driver based on ID
+		        String sql = "SELECT * FROM drivers WHERE DriverID = " + driverId;
+		        rs = stmt.executeQuery(sql);
+
+		        if (rs.next()) {
+		            int id = rs.getInt("DriverID");
+		            String name = rs.getString("D_Name");
+		            String email = rs.getString("D_Email");
+		            String phone = rs.getString("D_Phone");
+		            String username = rs.getString("D_Username");
+		            String password = rs.getString("D_Password");
+		            String type = rs.getString("D_Type");
+		            String salary = rs.getString("D_Salary");
+
+		            driver = new Drivers(id, name, email, phone, username, password, type, salary);
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+		    
+		    return driver;
+		}
+
+	}
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

@@ -1,0 +1,62 @@
+package com.Manager;
+
+import java.io.IOException;
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/DriverDetailsServlet")
+public class DriverDetailsServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Get the driver ID from the request parameters
+        String driverIdStr = request.getParameter("id");
+        int driverId = 0;  // Default value if parsing fails
+
+        // Validate the id parameter
+        if (driverIdStr != null && !driverIdStr.isEmpty()) {
+            try {
+                driverId = Integer.parseInt(driverIdStr);  // Parse the driver ID
+            } catch (NumberFormatException e) {
+                e.printStackTrace();  // Log the exception
+                // Handle the error by forwarding to an error page with an error message
+                request.setAttribute("errorMessage", "Invalid driver ID.");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("errorPage.jsp");
+                dispatcher.forward(request, response);
+                return;  // Stop further execution
+            }
+        } else {
+            // Handle the case where no ID is provided
+            request.setAttribute("errorMessage", "Driver ID is missing.");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("errorPage.jsp");
+            dispatcher.forward(request, response);
+            return;
+        }
+
+        // Fetch the driver details using the ID
+        Drivers driver = DriversDBUtil.getDriverById(driverId);
+
+        // Check if driver is found
+        if (driver == null) {
+            request.setAttribute("errorMessage", "Driver not found.");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("errorPage.jsp");
+            dispatcher.forward(request, response);
+            return;
+        }
+
+        // Set the driver as a request attribute
+        request.setAttribute("driver", driver);
+
+        // Forward the request to the JSP page to display the driver's details
+        RequestDispatcher dispatcher = request.getRequestDispatcher("DriverDetails.jsp");
+        dispatcher.forward(request, response);
+    }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doGet(request, response);
+    }
+}
